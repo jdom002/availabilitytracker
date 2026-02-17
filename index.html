@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BusyMeter™ — The “I’m Working” Availability Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="wrap">
+    <h1>BusyMeter™</h1>
+    <p class="subtitle">
+      Availability Tracker
+    </p>
+  </header>
+
+  <main class="wrap grid">
+    <section class="card">
+      <h2>Log Availability</h2>
+
+      <form id="availForm" class="form">
+        <label>
+          Date
+          <input type="date" id="date" required />
+        </label>
+
+        <div class="row">
+          <label>
+            Start
+            <input type="time" id="start" required />
+          </label>
+          <label>
+            End
+            <input type="time" id="end" required />
+          </label>
+        </div>
+
+        <label>
+          Note (optional)
+          <input type="text" id="note" placeholder='e.g., "Not working 👀", "Only if the winds are calm"' />
+        </label>
+
+        <div class="row buttons">
+          <button type="submit">Add availability</button>
+          <button type="button" id="workingBtn" class="secondary">I’m working</button>
+          <button type="button" id="clearBtn" class="danger">Clear all</button>
+        </div>
+      </form>
+
+      <div class="row buttons">
+        <button type="button" id="exportBtn" class="secondary">Export JSON</button>
+        <label class="file">
+          Import JSON
+          <input type="file" id="importInput" accept="application/json" />
+        </label>
+      </div>
+
+    </section>
+
+    <section class="card">
+      <h2>Stats (aka: Evidence)</h2>
+      <div id="stats" class="stats"></div>
+      <div class="quote" id="quote"></div>
+    </section>
+
+    <section class="card full">
+      <h2>Availability Table</h2>
+      <div class="tableWrap">
+        <table id="availTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Start</th>
+              <th>End</th>
+              <th>Hours</th>
+              <th>Note</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    Just put your availability man
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
